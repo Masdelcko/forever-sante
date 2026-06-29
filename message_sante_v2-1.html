@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santé Forever Living — Version Pro</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --vert:   #0F3D22;
+    --vert2:  #1E6B3A;
+    --or:     #D4A017;
+    --or2:    #F0C040;
+    --rouge:  #C0392B;
+    --creme:  #F8F4EB;
+    --blanc:  #FFFFFF;
+    --gris:   #6B7280;
+  }
+
+  body { font-family: 'Inter', sans-serif; background: var(--creme); color: #1A1A1A; }
+
+  /* ======= NAV TABS ======= */
+  .tabs {
+    display: flex;
+    background: var(--vert);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .tab-btn {
+    flex: 1; padding: 14px 6px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    background: none; border: none; cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.25s;
+  }
+  .tab-btn.active { color: var(--or2); border-bottom-color: var(--or2); }
+
+  /* ======= PANELS ======= */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ==========================================
+     PANEL 1 — PAGE PERCUTANTE (ton choc)
+  ========================================== */
+  .p1-hero {
+    background: var(--vert);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 340px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .p1-hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(212,160,23,0.18) 0%, transparent 65%),
+                linear-gradient(170deg, #0F3D22 40%, #1E6B3A 100%);
+  }
+  .p1-alarm {
+    position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--rouge);
+    color: #fff; font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 20px;
+    white-space: nowrap;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+
+  .p1-hero-content {
+    position: relative; z-index: 1;
+    padding: 80px 24px 36px;
+  }
+  .p1-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 6vw, 42px);
+    font-weight: 900; color: #fff;
+    line-height: 1.15; margin-bottom: 14px;
+  }
+  .p1-hero h1 em { font-style: italic; color: var(--or2); }
+  .p1-hero p {
+    font-size: 14px; color: rgba(255,255,255,0.75);
+    line-height: 1.6; max-width: 500px;
+  }
+
+  .p1-shock {
+    background: var(--rouge);
+    padding: 20px 24px; text-align: center;
+  }
+  .p1-shock p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(15px, 3.5vw, 20px);
+    font-weight: 700; color: #fff; line-height: 1.4;
+  }
+
+  .p1-body { padding: 32px 24px; max-width: 640px; margin: 0 auto; }
+
+  .p1-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--vert2); margin-bottom: 10px;
+  }
+  .p1-body h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 4vw, 26px); font-weight: 700;
+    color: var(--vert); margin-bottom: 20px; line-height: 1.3;
+  }
+
+  /* Symptômes style urgence */
+  .symp-grid { display: grid; gap: 10px; margin-bottom: 32px; }
+  .symp-card {
+    background: #fff; border-radius: 12px;
+    padding: 14px 16px;
+    display: flex; align-items: center; gap: 14px;
+    border-left: 4px solid var(--rouge);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  .symp-icon { font-size: 24px; flex-shrink: 0; }
+  .symp-txt strong { display: block; font-size: 14px; color: #111; margin-bottom: 2px; }
+  .symp-txt span { font-size: 12px; color: var(--gris); }
+
+  /* Produits grille */
+  .produits-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--or); margin-bottom: 10px; }
+  .produits-title { font-family: 'Playfair Display', serif; font-size: clamp(18px,4vw,24px); font-weight: 700; color: var(--vert); margin-bottom: 18px; line-height: 1.3; }
+
+  .prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .prod-card {
+    background: #fff; border-radius: 14px;
+    padding: 16px 14px; text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border-top: 3px solid var(--vert2);
+    transition: transform 0.2s;
+  }
+  .prod-card:hover { transform: translateY(-3px); }
+  .prod-card .prod-icon { font-size: 28px; margin-bottom: 8px; }
+  .prod-card strong { display: block; font-size: 13px; color: var(--vert); margin-bottom: 4px; line-height: 1.3; }
+  .prod-card p { font-size: 11px; color: var(--gris); line-height: 1.4; }
+  .prod-card-wide {
+    grid-column: 1 / -1;
+    background: linear-gradient(120deg, var(--vert) 0%, var(--vert2) 100%);
+    color: #fff; text-align: left; display: flex; align-items: center; gap: 14px;
+  }
+  .prod-card-wide strong { color: var(--or2) !important; font-size: 14px !important; }
+  .prod-card-wide p { color: rgba(255,255,255,0.75) !important; font-size: 12px !important; }
+
+  /* Testi percutant */
+  .testi-choc {
+    background: var(--vert); border-radius: 16px;
+    padding: 24px 20px; margin-bottom: 28px;
+  }
+  .testi-choc .quote { font-size: 40px; color: var(--or); line-height: 0.6; margin-bottom: 12px; font-family: Georgia; }
+  .testi-choc p { font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.65; font-style: italic; margin-bottom: 16px; }
+  .testi-meta { display: flex; align-items: center; gap: 10px; }
+  .testi-av { width: 38px; height: 38px; background: var(--or); border-radius: 50%; display:flex;align-items:center;justify-content:center; font-size:18px; }
+  .testi-who strong { display:block; font-size:13px; color:#fff; }
+  .testi-who span { font-size:11px; color:rgba(255,255,255,0.5); }
+
+  /* CTA choc */
+  .cta-choc { background: var(--or); padding: 40px 24px; text-align: center; }
+  .cta-choc h2 { font-family: 'Playfair Display', serif; font-size: clamp(20px,5vw,30px); font-weight:900; color: var(--vert); margin-bottom:10px; line-height:1.3; }
+  .cta-choc p { font-size:13px; color:var(--vert); opacity:0.8; margin-bottom:24px; max-width:400px; margin-left:auto;margin-right:auto; line-height:1.5; }
+  .btn-wa {
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--vert); color:#fff;
+    font-weight:700; font-size:15px;
+    padding:16px 32px; border-radius:50px;
+    text-decoration:none; box-shadow:0 6px 20px rgba(15,61,34,0.35);
+    transition:transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-wa:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(15,61,34,0.45); }
+  .urgence { margin-top:14px; font-size:11px; color:var(--vert); opacity:0.65; font-weight:600; }
+
+  /* ==========================================
+     PANEL 2 — WHATSAPP STATUS (7 cards)
+  ========================================== */
+  .p2-intro { padding: 24px 24px 0; max-width: 640px; margin: 0 auto; }
+  .p2-intro h2 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--vert); margin-bottom: 6px; }
+  .p2-intro p { font-size: 13px; color: var(--gris); line-height: 1.5; }
+
+  .status-list { padding: 20px 24px 40px; max-width: 640px; margin: 0 auto; display: grid; gap: 16px; }
+
+  .status-card {
+    border-radius: 18px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    position: relative;
+  }
+  .status-day {
+    position: absolute; top: 12px; right: 14px;
+    background: rgba(0,0,0,0.3); color: #fff;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    padding: 4px 10px; border-radius: 20px; text-transform: uppercase;
+  }
+  .status-inner { padding: 28px 22px 22px; min-height: 160px; display:flex; flex-direction:column; justify-content:space-between; }
+  .status-emoji { font-size: 32px; margin-bottom: 10px; }
+  .status-text { font-size: 15px; font-weight: 600; line-height: 1.55; flex:1; }
+  .status-cta { margin-top: 14px; font-size: 12px; font-weight: 700; opacity: 0.9; }
+
+  .s1 { background: linear-gradient(135deg, #0F3D22, #1E6B3A); color: #fff; }
+  .s2 { background: linear-gradient(135deg, #7B2D00, #C0392B); color: #fff; }
+  .s3 { background: linear-gradient(135deg, #1A3A6B, #2E5FA3); color: #fff; }
+  .s4 { background: linear-gradient(135deg, #5B2D8E, #8E44AD); color: #fff; }
+  .s5 { background: linear-gradient(135deg, #1A4A2E, #3A7D44); color: #fff; }
+  .s6 { background: linear-gradient(135deg, #7A6000, #D4A017); color: #fff; }
+  .s7 { background: linear-gradient(135deg, #0F3D22, #D4A017); color: #fff; }
+
+  .status-text span { color: var(--or2); }
+  .s2 .status-text span, .s3 .status-text span, .s4 .status-text span { color: #FFD700; }
+
+  /* ==========================================
+     PANEL 3 — MULTI-MACA (produit extra)
+  ========================================== */
+  .p3-hero {
+    background: linear-gradient(160deg, #5B1A00 0%, #8B2500 50%, #C0392B 100%);
+    padding: 56px 24px 40px; text-align: center; position: relative; overflow: hidden;
+  }
+  .p3-hero::before {
+    content:''; position:absolute; top:-40px; right:-40px;
+    width:200px; height:200px; border-radius:50%;
+    background:rgba(255,215,0,0.1);
+  }
+  .p3-badge { display:inline-block; background:var(--or); color:#5B1A00; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:5px 14px; border-radius:20px; margin-bottom:16px; }
+  .p3-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(26px,6vw,40px); font-weight:900; color:#fff; line-height:1.15; margin-bottom:12px; }
+  .p3-hero h1 em { font-style:italic; color:var(--or2); }
+  .p3-hero p { font-size:14px; color:rgba(255,255,255,0.78); max-width:460px; margin:0 auto; line-height:1.6; }
+  .p3-icon { font-size:56px; margin-bottom:16px; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  .p3-who {
+    background: #fff8f0; padding: 28px 24px;
+    border-bottom: 2px solid #ffe4cc;
+  }
+  .p3-who-inner { max-width:640px; margin:0 auto; }
+  .p3-who h3 { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#5B1A00; margin-bottom:16px; }
+  .p3-who-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .p3-who-item { background:#fff; border-radius:12px; padding:14px; border-left:4px solid #C0392B; }
+  .p3-who-item strong { display:block; font-size:13px; color:#333; margin-bottom:3px; }
+  .p3-who-item span { font-size:11px; color:var(--gris); }
+
+  .p3-body { padding: 32px 24px; max-width:640px; margin:0 auto; }
+  .p3-body h2 { font-family:'Playfair Display',serif; font-size:clamp(18px,4vw,24px); font-weight:700; color:#5B1A00; margin-bottom:18px; line-height:1.3; }
+
+  .p3-benef { display:grid; gap:12px; margin-bottom:28px; }
+  .p3-benef-item { background:#fff; border-radius:14px; padding:16px 18px; display:flex; align-items:flex-start; gap:14px; box-shadow:0 2px 10px rgba(0,0,0,0.07); }
+  .p3-benef-icon { font-size:26px; flex-shrink:0; }
+  .p3-benef-item strong { display:block; font-size:14px; color:#5B1A00; margin-bottom:4px; }
+  .p3-benef-item p { font-size:12px; color:var(--gris); line-height:1.5; }
+
+  .p3-combo {
+    background: linear-gradient(135deg, #0F3D22, #1E6B3A);
+    border-radius:16px; padding:22px 20px; margin-bottom:28px;
+  }
+  .p3-combo h3 { font-family:'Playfair Display',serif; font-size:16px; font-weight:700; color:var(--or2); margin-bottom:10px; }
+  .p3-combo p { font-size:13px; color:rgba(255,255,255,0.82); line-height:1.6; }
+
+  .p3-testi { background:#5B1A00; border-radius:16px; padding:24px 20px; margin-bottom:28px; }
+  .p3-testi .quote { font-size:38px; color:var(--or2); line-height:0.6; margin-bottom:12px; font-family:Georgia; }
+  .p3-testi p { font-size:14px; color:rgba(255,255,255,0.88); line-height:1.6; font-style:italic; margin-bottom:14px; }
+  .p3-testi-meta { display:flex; align-items:center; gap:10px; }
+  .p3-testi-av { width:38px; height:38px; background:var(--or); border-radius:50%; display:flex;align-items:center;justify-content:center; font-size:18px; }
+  .p3-testi-who strong { display:block; font-size:13px; color:#fff; }
+  .p3-testi-who span { font-size:11px; color:rgba(255,255,255,0.5); }
+
+  .cta-maca { background:linear-gradient(135deg,#8B2500,#C0392B); padding:40px 24px; text-align:center; }
+  .cta-maca h2 { font-family:'Playfair Display',serif; font-size:clamp(18px,4.5vw,26px); font-weight:900; color:#fff; margin-bottom:10px; line-height:1.3; }
+  .cta-maca p { font-size:13px; color:rgba(255,255,255,0.8); margin-bottom:24px; max-width:400px; margin-left:auto;margin-right:auto; line-height:1.5; }
+  .btn-maca {
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--or); color:#5B1A00;
+    font-weight:700; font-size:15px;
+    padding:16px 32px; border-radius:50px;
+    text-decoration:none; box-shadow:0 6px 20px rgba(0,0,0,0.3);
+    transition:transform 0.2s;
+  }
+  .btn-maca:hover { transform:translateY(-2px); }
+  .urgence-maca { margin-top:14px; font-size:11px; color:rgba(255,255,255,0.6); font-weight:600; }
+
+  /* ======= FOOTER ======= */
+  .footer { background:var(--vert); padding:18px 24px; text-align:center; }
+  .footer p { color:rgba(255,255,255,0.45); font-size:11px; line-height:1.6; }
+  .footer strong { color:var(--or2); }
+
+  /* ======= REVEAL ======= */
+  .reveal { opacity:0; transform:translateY(20px); transition:opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.vis { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- TABS NAV -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showPanel(0)">🔥 Page Choc</button>
+  <button class="tab-btn" onclick="showPanel(1)">📱 WA Status</button>
+  <button class="tab-btn" onclick="showPanel(2)">💪 Multi-Maca</button>
+</div>
+
+<!-- ======================================
+     PANEL 1 — PAGE PERCUTANTE
+======================================= -->
+<div class="panel active" id="panel-0">
+
+  <div class="p1-hero">
+    <div class="p1-hero-bg"></div>
+    <div class="p1-alarm">⚠️ Votre santé ne peut plus attendre</div>
+    <div class="p1-hero-content">
+      <h1>Arrêtez de subir.<br>Il est temps de <em>vivre vraiment.</em></h1>
+      <p>Chaque jour que vous ignorez les signaux de votre corps, c'est une journée de vitalité perdue. Forever Living a la réponse — et elle vient directement de la nature.</p>
+    </div>
+  </div>
+
+  <div class="p1-shock">
+    <p>😤 Combien de fois avez-vous dit "je suis fatigué(e)" cette semaine ?<br>Et si ce n'était pas normal ?</p>
+  </div>
+
+  <div class="p1-body">
+    <div class="reveal">
+      <div class="p1-label">Les signaux d'alarme</div>
+      <h2>Votre corps crie — apprenez à l'écouter</h2>
+      <div class="symp-grid">
+        <div class="symp-card"><div class="symp-icon">🔋</div><div class="symp-txt"><strong>Batterie à zéro en permanence</strong><span>Fatigue dès le réveil, même après 8h de sommeil.</span></div></div>
+        <div class="symp-card"><div class="symp-icon">🤧</div><div class="symp-txt"><strong>Immunité en chute libre</strong><span>Grippe, toux, fièvre — vous tombez malade à chaque saison.</span></div></div>
+        <div class="symp-card"><div class="symp-icon">🫃</div><div class="symp-txt"><strong>Intestins en guerre</strong><span>Ventre gonflé, transit capricieux, inconfort permanent.</span></div></div>
+        <div class="symp-card"><div class="symp-icon">😶</div><div class="symp-txt"><strong>Plus envie de rien</strong><span>Libido en berne, motivation absente, moral instable.</span></div></div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="produits-label">La solution complète</div>
+      <div class="produits-title">Le Vital 5 + Multi-Maca : votre arsenal santé total</div>
+      <div class="prod-grid">
+        <div class="prod-card"><div class="prod-icon">🌿</div><strong>Aloe Vera Gel</strong><p>Nettoie & répare votre intestin en profondeur</p></div>
+        <div class="prod-card"><div class="prod-icon">🧬</div><strong>Forever Active Pro-B</strong><p>Probiotiques actifs pour une flore intestinale saine</p></div>
+        <div class="prod-card"><div class="prod-icon">🛡️</div><strong>Vitolize</strong><p>Immunité renforcée, vitalité retrouvée</p></div>
+        <div class="prod-card"><div class="prod-icon">🥤</div><strong>Forever Ultra Shake</strong><p>Protéines & micronutriments essentiels au quotidien</p></div>
+        <div class="prod-card prod-card-wide"><div class="prod-icon" style="font-size:32px">💥</div><div><strong>Multi-Maca — Le booster secret</strong><p>Énergie, libido, équilibre hormonal. Le complément que vos hommes & femmes attendent.</p></div></div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="testi-choc">
+        <div class="quote">"</div>
+        <p>J'avais honte de mon manque d'énergie. Mon mari pensait que je ne faisais pas d'efforts. En 3 semaines avec le Vital 5, j'ai retrouvé une énergie que je n'avais plus depuis des années. Ma vie de couple a changé. Je ne plaisante pas.</p>
+        <div class="testi-meta">
+          <div class="testi-av">👩🏾</div>
+          <div class="testi-who"><strong>Mariam D.</strong><span>Cliente Forever — Porto-Novo 🇧🇯</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-choc reveal">
+    <h2>Votre transformation commence aujourd'hui.<br>Pas demain.</h2>
+    <p>Places limitées ce mois-ci. Contactez-moi maintenant pour recevoir votre programme personnalisé et une consultation offerte.</p>
+    <a href="https://wa.me/22956564756" class="btn-wa">💬 Écrire sur WhatsApp maintenant</a>
+    <p class="urgence">🔒 100% Naturel · Certifié · Livraison rapide · Conseils offerts</p>
+  </div>
+
+  <div class="footer"><p>Distribué par votre partenaire santé <strong>Forever Living Products</strong><br>Qualité certifiée · Résultats prouvés · Satisfaction garantie</p></div>
+</div>
+
+<!-- ======================================
+     PANEL 2 — WHATSAPP STATUS
+======================================= -->
+<div class="panel" id="panel-1">
+  <div class="p2-intro">
+    <h2>📱 7 Status WhatsApp prêts à publier</h2>
+    <p>Copiez-collez directement. Un par jour, pendant une semaine. Chaque message pousse à l'action.</p>
+  </div>
+
+  <div class="status-list">
+
+    <div class="status-card s1">
+      <div class="status-day">Jour 1 — Lundi</div>
+      <div class="status-inner">
+        <div class="status-emoji">😴</div>
+        <div class="status-text">Vous vous réveillez fatigué(e) chaque matin ?<br><br>Ce n'est <span>PAS normal.</span><br>Votre corps vous envoie un signal. Êtes-vous prêt(e) à l'écouter ?<br><br>💬 Répondez "SANTÉ" en message privé 👇</div>
+        <div class="status-cta">Forever Living Products · Votre santé naturelle 🌿</div>
+      </div>
+    </div>
+
+    <div class="status-card s2">
+      <div class="status-day">Jour 2 — Mardi</div>
+      <div class="status-inner">
+        <div class="status-emoji">⚠️</div>
+        <div class="status-text">Saison des pluies = saison des maladies.<br><br>Grippe. Paludisme. Infections.<br>Chaque année c'est pareil ?<br><br><span>Pas si vous préparez votre immunité AVANT.</span><br><br>Je vous explique comment en MP 👇</div>
+        <div class="status-cta">Protégez votre famille dès maintenant 🛡️</div>
+      </div>
+    </div>
+
+    <div class="status-card s3">
+      <div class="status-day">Jour 3 — Mercredi</div>
+      <div class="status-inner">
+        <div class="status-emoji">🌿</div>
+        <div class="status-text">Saviez-vous que <span>95% des problèmes de santé</span> commencent dans l'intestin ?<br><br>Ventre gonflé, transit difficile, fatigue chronique…<br><br>L'Aloe Vera pur de Forever nettoie et répare de l'intérieur.<br><br>💬 Envoyez "ALOE" pour en savoir plus</div>
+        <div class="status-cta">Forever Living · La nature à l'état pur 🌱</div>
+      </div>
+    </div>
+
+    <div class="status-card s4">
+      <div class="status-day">Jour 4 — Jeudi</div>
+      <div class="status-inner">
+        <div class="status-emoji">💥</div>
+        <div class="status-text">Hommes, ceci vous concerne directement 👇<br><br>Vous sentez une baisse d'énergie ?<br>Moins de motivation ? De libido ?<br><br><span>Multi-Maca de Forever</span> est fait pour ça.<br>100% naturel. Résultats dès 2 semaines.<br><br>💬 Écrivez "MACA" en privé</div>
+        <div class="status-cta">Pour les hommes qui veulent rester au sommet 🔝</div>
+      </div>
+    </div>
+
+    <div class="status-card s5">
+      <div class="status-day">Jour 5 — Vendredi</div>
+      <div class="status-inner">
+        <div class="status-emoji">👩🏾</div>
+        <div class="status-text">"En 3 semaines, j'ai retrouvé une énergie que je n'avais plus depuis des années."<br><br>— Mariam D., Porto-Novo 🇧🇯<br><br>Elle a commencé avec le <span>Vital 5.</span><br>Vous aussi vous pouvez.<br><br>💬 Répondez "OUI" pour démarrer</div>
+        <div class="status-cta">Des résultats réels. Des vraies personnes. ✅</div>
+      </div>
+    </div>
+
+    <div class="status-card s6">
+      <div class="status-day">Jour 6 — Samedi</div>
+      <div class="status-inner">
+        <div class="status-emoji">🎁</div>
+        <div class="status-text">Ce weekend seulement 👇<br><br>Commandez le <span>Vital 5</span> et recevez :<br>✅ Consultation santé offerte<br>✅ Plan nutrition personnalisé<br>✅ Livraison rapide<br><br>Places limitées. Premier arrivé, premier servi.<br><br>💬 Écrivez "VITAL5" maintenant</div>
+        <div class="status-cta">Offre valable ce weekend uniquement ⏰</div>
+      </div>
+    </div>
+
+    <div class="status-card s7">
+      <div class="status-day">Jour 7 — Dimanche</div>
+      <div class="status-inner">
+        <div class="status-emoji">🙏🏾</div>
+        <div class="status-text">Dimanche = jour de bilan.<br><br>Cette semaine, votre corps vous a-t-il envoyé ces signaux ?<br>😴 Fatigue · 🤒 Maladie · 😶 Manque d'énergie<br><br>Si oui — <span>il est temps d'agir.</span><br><br>Je suis là pour vous accompagner 🌿<br>💬 Contactez-moi en message privé</div>
+        <div class="status-cta">Forever Living · Votre santé, ma mission 💚</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer"><p>7 messages · 7 jours · <strong>1 semaine pour transformer votre communauté en clients</strong></p></div>
+</div>
+
+<!-- ======================================
+     PANEL 3 — MULTI-MACA
+======================================= -->
+<div class="panel" id="panel-2">
+
+  <div class="p3-hero">
+    <div class="p3-icon">🌋</div>
+    <div class="p3-badge">Forever Living · Produit Puissance</div>
+    <h1>Forever <em>Multi-Maca</em><br>Réveille la bête qui sommeille en vous</h1>
+    <p>La racine des guerriers des Andes, concentrée et purifiée pour vous redonner l'énergie, la vitalité et la virilité perdues.</p>
+  </div>
+
+  <div class="p3-who">
+    <div class="p3-who-inner">
+      <h3>Ce produit est fait pour vous si…</h3>
+      <div class="p3-who-grid">
+        <div class="p3-who-item"><strong>😮‍💨 Vous manquez d'énergie</strong><span>Fatigue physique et mentale persistante</span></div>
+        <div class="p3-who-item"><strong>💔 Baisse de libido</strong><span>Moins d'envie, de désir, de performance</span></div>
+        <div class="p3-who-item"><strong>😤 Stress chronique</strong><span>Irritabilité, humeur instable, anxiété</span></div>
+        <div class="p3-who-item"><strong>🏋️ Récupération lente</strong><span>Muscles fatigués, entraînements difficiles</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="p3-body">
+    <div class="reveal">
+      <h2>Ce que Multi-Maca fait pour votre corps</h2>
+      <div class="p3-benef">
+        <div class="p3-benef-item"><div class="p3-benef-icon">⚡</div><div><strong>Énergie décuplée naturellement</strong><p>La Maca stimule les glandes surrénales sans caféine ni excitant chimique. Énergie stable toute la journée.</p></div></div>
+        <div class="p3-benef-item"><div class="p3-benef-icon">🔥</div><div><strong>Libido et vitalité retrouvées</strong><p>Reconnu par les recherches pour soutenir la fonction sexuelle chez l'homme et la femme. Résultats visibles dès 2 semaines.</p></div></div>
+        <div class="p3-benef-item"><div class="p3-benef-icon">🧠</div><div><strong>Clarté mentale et humeur stable</strong><p>Adaptogène puissant : réduit l'anxiété, améliore la concentration et régule l'humeur naturellement.</p></div></div>
+        <div class="p3-benef-item"><div class="p3-benef-icon">💪</div><div><strong>Masse musculaire et récupération</strong><p>Idéal pour les sportifs. Accélère la récupération et soutient la croissance musculaire naturellement.</p></div></div>
+        <div class="p3-benef-item"><div class="p3-benef-icon">⚖️</div><div><strong>Équilibre hormonal</strong><p>Particulièrement bénéfique pour les femmes : ménopause, cycles irréguliers, sautes d'humeur.</p></div></div>
+      </div>
+    </div>
+
+    <div class="p3-combo reveal">
+      <h3>🌿 Combo Gagnant : Multi-Maca + Aloe Vera Gel</h3>
+      <p>L'Aloe Vera Gel prépare et nettoie votre intestin pour une absorption maximale. Le Multi-Maca agit alors à 100% de son potentiel. Ensemble, ces deux produits forment le duo de base que je recommande à tous mes clients.</p>
+    </div>
+
+    <div class="p3-testi reveal">
+      <div class="quote">"</div>
+      <p>Après 2 semaines de Multi-Maca, mon mari est redevenu l'homme que j'ai épousé. Lui qui était toujours fatigué, irritable, sans envie de rien… aujourd'hui il se lève avec de l'énergie et le sourire. On n'en parle pas assez de ce produit.</p>
+      <div class="p3-testi-meta">
+        <div class="p3-testi-av">👩🏾</div>
+        <div class="p3-testi-who"><strong>Sylvie A.</strong><span>Cotonou — cliente depuis 4 mois 🇧🇯</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-maca reveal">
+    <h2>💪 Reprenez le contrôle de votre vitalité</h2>
+    <p>Multi-Maca est disponible maintenant. Commandez aujourd'hui et recevez vos conseils d'utilisation personnalisés offerts.</p>
+    <a href="https://wa.me/22956564756" class="btn-maca">💬 Commander Multi-Maca</a>
+    <p class="urgence-maca">🌿 100% Naturel · Sans effets secondaires · Résultats garantis</p>
+  </div>
+
+  <div class="footer"><p><strong>Forever Multi-Maca</strong> — Distribué par votre partenaire santé Forever Living<br>Produits certifiés · Qualité internationale · Livraison disponible</p></div>
+</div>
+
+<script>
+  function showPanel(idx) {
+    document.querySelectorAll('.panel').forEach((p,i) => {
+      p.classList.toggle('active', i === idx);
+    });
+    document.querySelectorAll('.tab-btn').forEach((b,i) => {
+      b.classList.toggle('active', i === idx);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    initReveal();
+  }
+
+  function initReveal() {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal:not(.vis)').forEach(el => obs.observe(el));
+  }
+
+  initReveal();
+</script>
+</body>
+</html>
